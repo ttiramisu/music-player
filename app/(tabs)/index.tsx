@@ -1,4 +1,5 @@
 import { Ionicons, MaterialIcons } from "@expo/vector-icons";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import { Audio } from "expo-av";
 import * as DocumentPicker from "expo-document-picker";
 import React, { useEffect, useRef, useState } from "react";
@@ -27,6 +28,35 @@ export default function App() {
   const [loop, setLoop] = useState<boolean>(false);
   const [shuffle, setShuffle] = useState<boolean>(false);
 
+  useEffect(() => {
+    (async () => {
+      await Audio.setAudioModeAsync({
+        staysActiveInBackground: true,
+        playsInSilentModeIOS: true,
+        shouldDuckAndroid: false,
+        playThroughEarpieceAndroid: false,
+      });
+    })();
+  }, []);
+
+  useEffect(() => {
+    (async () => {
+      await Audio.setAudioModeAsync({
+        staysActiveInBackground: true,
+        playsInSilentModeIOS: true,
+        shouldDuckAndroid: false,
+        playThroughEarpieceAndroid: false,
+      });
+
+      // Load cached songs
+      const cached = await AsyncStorage.getItem("songs");
+      if (cached) {
+        const savedSongs: Song[] = JSON.parse(cached);
+        setSongs(savedSongs);
+      }
+    })();
+  }, []);
+
   // Inside App component
   const spinAnim = useRef(new Animated.Value(0)).current;
 
@@ -48,25 +78,27 @@ export default function App() {
       multiple: true,
     });
 
+    let pickedSongs: Song[] = [];
     if (Array.isArray(results)) {
-      const pickedSongs = results
+      pickedSongs = results
         .filter((file) => file.assets && file.assets.length > 0)
         .map((file) => ({
           name: file.assets[0].name,
           uri: file.assets[0].uri,
         }));
-      setSongs(pickedSongs);
-      setCurrentIndex(0);
-      stopTrack();
     } else if (results.assets && results.assets.length > 0) {
-      const pickedSongs = results.assets.map((file) => ({
+      pickedSongs = results.assets.map((file) => ({
         name: file.name,
         uri: file.uri,
       }));
-      setSongs(pickedSongs);
-      setCurrentIndex(0);
-      stopTrack();
     }
+
+    setSongs(pickedSongs);
+    setCurrentIndex(0);
+    stopTrack();
+
+    // Store the songs
+    await AsyncStorage.setItem("songs", JSON.stringify(pickedSongs));
   };
 
   const playTrack = async (index: number = currentIndex) => {
