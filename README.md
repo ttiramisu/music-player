@@ -1,50 +1,66 @@
-# Welcome to your Expo app 👋
+# 🎵 来听歌 (React Native Music Player)
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A simple **offline music player app** built with **React Native + Expo**.  
+It allows you to select local audio files, play them with **background support**, and provides essential features like **play/pause, skip, shuffle, and loop**. The selected songs are **cached using AsyncStorage** so you don’t have to re-import them every time.
 
-## Get started
+---
 
-1. Install dependencies
+## ✨ Features
+- 🎶 Select and play local audio files from your device
+- ▶️ Basic controls: Play, Pause, Next, Previous
+- 🔁 Loop and 🔀 Shuffle support
+- 💾 Caches your selected songs so they persist across app restarts
+- 📀 Animated rotating record cover while playing
+- 🎧 Background playback and earphone support
 
+---
+
+## 📦 Tech Stack
+- [React Native](https://reactnative.dev/) with [Expo](https://expo.dev/)
+- [expo-av](https://docs.expo.dev/versions/latest/sdk/av/) for audio playback
+- [expo-document-picker](https://docs.expo.dev/versions/latest/sdk/document-picker/) for file selection
+- [@react-native-async-storage/async-storage](https://react-native-async-storage.github.io/async-storage/) for caching songs
+- [@expo/vector-icons](https://icons.expo.fyi/) for controls
+
+---
+
+## 🚀 Getting Started
+
+1. Clone this repo:
+   ```bash
+   git clone https://github.com/ttiramisu/music-player-app.git
+   cd music-player-app
+
+2. Install dependencies:
    ```bash
    npm install
+   ``` 
+   or
+   ```bash
+   yarn install
    ```
 
-2. Start the app
-
+3. Run app with expo
    ```bash
    npx expo start
    ```
 
-In the output, you'll find options to open the app in a
+4. Open in emulator or Expo Go app
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## 🖼️ UI Overview
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+- Header: App title
+- Rotating Record: Animated album art (placeholder image)
+- Controls: Play/Pause, Next, Previous
+- Options: Loop, Shuffle, Pick Songs
+- Song List: Scrollable list of imported songs (current track highlighted)
 
-## Get a fresh project
+## ⚠️ Notes
 
-When you're ready, run:
+- Only works with locally picked audio files.
+- If you clear app storage, cached songs will be lost.
+- Background controls (lock screen widgets, notifications) are not yet implemented.
+- The loop button dosent work.
 
-```bash
-npm run reset-project
-```
-
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## 📜 License
+MIT License. Free to use and modify.
